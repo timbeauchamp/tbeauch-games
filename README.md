@@ -1,6 +1,6 @@
-# Baby Wordle
+# Your Wordle
 
-A Wordle-style guessing game where the answer is a baby's name. Single static page, no build, no dependencies.
+A configurable Wordle-style guessing game. The answer is currently a baby's name; other configurations are planned. Single static page, no build, no dependencies.
 
 ## Change the name
 Edit `window.BABY_NAME` near the bottom of `index.html` (default: "Einstein"). It is used when no valid name is in the URL. Names must be 2-15 letters (spaces, hyphens and apostrophes are ignored); the board width is the name length.

@@ -1,7 +1,7 @@
 {
-  "name": "baby-wordle",
+  "name": "your-wordle",
   "version": "1.0.0",
   "private": true,
-  "description": "A Wordle-style guessing game where the answer is a baby's name.",
+  "description": "A configurable Wordle-style guessing game. Currently the answer is a baby's name.",
   "scripts": { "test": "node --test test/*.test.js", "serve": "python3 -m http.server 8000" }
 }
