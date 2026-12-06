@@ -48,6 +48,29 @@
     return map;
   }
 
+  // ROT13 on A-Z/a-z only; everything else passes through unchanged.
+  function rot13(str) {
+    return String(str == null ? '' : str).replace(/[a-z]/gi, function (c) {
+      var base = c <= 'Z' ? 65 : 97;
+      return String.fromCharCode((c.charCodeAt(0) - base + 13) % 26 + base);
+    });
+  }
+
+  // Build the obscured query value: ROT13 then URL-encode.
+  function encodeNameParam(name) { return encodeURIComponent(rot13(name)); }
+
+  // Read ?n=<rot13+urlencoded name> from a query string. Returns the plain name,
+  // or null if absent/invalid/malformed (caller falls back to the hardcoded name).
+  function decodeNameParam(search, key) {
+    key = key || 'n';
+    try {
+      var raw = new URLSearchParams(search || '').get(key); // URL-decodes
+      if (raw == null) return null;
+      var name = normalizeName(rot13(raw));
+      return name || null;
+    } catch (e) { return null; }
+  }
+
   function createGame(name) {
     var answer = normalizeName(name);
     if (!answer) throw new Error('Baby name must contain at least one letter');
@@ -97,6 +120,6 @@
 
   return {
     MIN_GUESSES: MIN_GUESSES, normalizeName: normalizeName, maxGuessesFor: maxGuessesFor,
-    scoreGuess: scoreGuess, keyboardStatuses: keyboardStatuses, createGame: createGame
+    scoreGuess: scoreGuess, rot13: rot13, encodeNameParam: encodeNameParam, decodeNameParam: decodeNameParam, keyboardStatuses: keyboardStatuses, createGame: createGame
   };
 });

@@ -146,3 +146,45 @@ test('game keyboard() reflects guesses', () => {
   assert.equal(k.Z, 'absent');
   assert.equal(k.M, 'present');
 });
+
+test('rot13 is its own inverse, keeps case and non-letters', () => {
+  assert.equal(G.rot13('Emma'), 'Rzzn');
+  assert.equal(G.rot13(G.rot13('Mary-Jane O\'Brien 42')), 'Mary-Jane O\'Brien 42');
+  assert.equal(G.rot13('abcxyzABCXYZ'), 'nopklmNOPKLM');
+  assert.equal(G.rot13(null), '');
+});
+
+test('encodeNameParam: rot13 then URL-encode', () => {
+  assert.equal(G.encodeNameParam('Emma'), 'Rzzn');
+  assert.equal(G.encodeNameParam('Mary Jane'), 'Znel%20Wnar');
+  assert.equal(G.encodeNameParam('Zoë'), 'Mb%C3%AB'); // non-ASCII is percent-encoded, left unrotated
+});
+
+test('decodeNameParam decodes URL-encoding then rot13', () => {
+  assert.equal(G.decodeNameParam('?n=Rzzn'), 'EMMA');
+  assert.equal(G.decodeNameParam('?n=rzzn'), 'EMMA');          // mixed/lower case
+  assert.equal(G.decodeNameParam('?n=Znel%20Wnar'), 'MARYJANE'); // %20 and space dropped
+  assert.equal(G.decodeNameParam('?n=Znel-Wnar'), 'MARYJANE');   // hyphen dropped
+  assert.equal(G.decodeNameParam('?x=1&n=Rzzn&y=2'), 'EMMA');
+  assert.equal(G.decodeNameParam('n=Rzzn'), 'EMMA');             // no leading ?
+});
+
+test('decodeNameParam round-trips with encodeNameParam', () => {
+  ['Emma', 'Maximilianus', 'Zoë-Ann', "D'Arcy"].forEach(n => {
+    assert.equal(G.decodeNameParam('?n=' + G.encodeNameParam(n)), G.normalizeName(n));
+  });
+});
+
+test('decodeNameParam returns null for absent/empty/invalid', () => {
+  assert.equal(G.decodeNameParam(''), null);
+  assert.equal(G.decodeNameParam(undefined), null);
+  assert.equal(G.decodeNameParam('?foo=bar'), null);
+  assert.equal(G.decodeNameParam('?n='), null);
+  assert.equal(G.decodeNameParam('?n=1234'), null);
+  assert.doesNotThrow(() => G.decodeNameParam('?n=%E0%A4%A')); // malformed escape must not throw
+});
+
+test('decodeNameParam supports a custom key', () => {
+  assert.equal(G.decodeNameParam('?baby=Rzzn', 'baby'), 'EMMA');
+  assert.equal(G.decodeNameParam('?baby=Rzzn'), null);
+});

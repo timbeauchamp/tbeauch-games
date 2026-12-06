@@ -18,3 +18,6 @@ Edit `window.BABY_NAME` near the bottom of `index.html`. Letters only (spaces, h
 - `style.css` – classic Wordle colors (visual redesign planned)
 
 Deploy by serving the folder as-is (e.g. GitHub Pages).
+
+## Name via URL
+`index.html?n=<name>` where the name is ROT13'd then URL-encoded, e.g. `index.html?n=Znel%20Wnar` plays "Mary Jane". Missing or invalid values fall back to `window.BABY_NAME`. Open `make-link.html` to generate a link from a plain name (note: ROT13 only obscures, it isn't real security).
