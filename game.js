@@ -6,6 +6,8 @@
   'use strict';
 
   var MIN_GUESSES = 6;
+  var MIN_NAME_LENGTH = 2;   // a 1-letter "name" is trivially guessable
+  var MAX_NAME_LENGTH = 15;  // keeps tiles legible on a 320px-wide phone
 
   // Keep only A-Z letters, uppercased. "Mary-Jane" -> "MARYJANE".
   function normalizeName(name) {
@@ -13,6 +15,11 @@
   }
 
   // 6 guesses minimum; longer names get one guess per letter plus one.
+  function isValidName(name) {
+    var n = normalizeName(name).length;
+    return n >= MIN_NAME_LENGTH && n <= MAX_NAME_LENGTH;
+  }
+
   function maxGuessesFor(length) {
     return Math.max(MIN_GUESSES, length + 1);
   }
@@ -67,13 +74,15 @@
       var raw = new URLSearchParams(search || '').get(key); // URL-decodes
       if (raw == null) return null;
       var name = normalizeName(rot13(raw));
-      return name || null;
+      return isValidName(name) ? name : null;
     } catch (e) { return null; }
   }
 
   function createGame(name) {
     var answer = normalizeName(name);
-    if (!answer) throw new Error('Baby name must contain at least one letter');
+    if (!isValidName(answer)) {
+      throw new Error('Baby name must be ' + MIN_NAME_LENGTH + '-' + MAX_NAME_LENGTH + ' letters (got ' + answer.length + ')');
+    }
     var maxGuesses = maxGuessesFor(answer.length);
     var state = { guesses: [], current: '', status: 'playing', message: '' };
 
@@ -119,7 +128,7 @@
   }
 
   return {
-    MIN_GUESSES: MIN_GUESSES, normalizeName: normalizeName, maxGuessesFor: maxGuessesFor,
+    MIN_GUESSES: MIN_GUESSES, MIN_NAME_LENGTH: MIN_NAME_LENGTH, MAX_NAME_LENGTH: MAX_NAME_LENGTH, isValidName: isValidName, normalizeName: normalizeName, maxGuessesFor: maxGuessesFor,
     scoreGuess: scoreGuess, rot13: rot13, encodeNameParam: encodeNameParam, decodeNameParam: decodeNameParam, keyboardStatuses: keyboardStatuses, createGame: createGame
   };
 });

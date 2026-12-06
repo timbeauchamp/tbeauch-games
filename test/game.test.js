@@ -188,3 +188,36 @@ test('decodeNameParam supports a custom key', () => {
   assert.equal(G.decodeNameParam('?baby=Rzzn', 'baby'), 'EMMA');
   assert.equal(G.decodeNameParam('?baby=Rzzn'), null);
 });
+
+test('name length limits', () => {
+  assert.equal(G.MIN_NAME_LENGTH, 2);
+  assert.equal(G.MAX_NAME_LENGTH, 15);
+  assert.equal(G.isValidName('A'), false);
+  assert.equal(G.isValidName('Al'), true);
+  assert.equal(G.isValidName('A'.repeat(15)), true);
+  assert.equal(G.isValidName('A'.repeat(16)), false);
+  assert.equal(G.isValidName('1-2'), false);
+});
+
+test('createGame enforces limits; guesses at the extremes', () => {
+  assert.throws(() => G.createGame('A'), /2-15/);
+  assert.throws(() => G.createGame('A'.repeat(16)), /2-15/);
+  assert.equal(G.createGame('Al').maxGuesses, 6);
+  assert.equal(G.createGame('A'.repeat(15)).maxGuesses, 16);
+});
+
+test('decodeNameParam rejects out-of-range names (falls back)', () => {
+  assert.equal(G.decodeNameParam('?n=' + G.encodeNameParam('A')), null);
+  assert.equal(G.decodeNameParam('?n=' + G.encodeNameParam('A'.repeat(16))), null);
+  assert.equal(G.decodeNameParam('?n=' + G.encodeNameParam('Al')), 'AL');
+  assert.equal(G.decodeNameParam('?n=' + G.encodeNameParam('A'.repeat(15))), 'A'.repeat(15));
+});
+
+test('default name Einstein: 8 letters, 9 guesses', () => {
+  const g = G.createGame('Einstein');
+  assert.equal(g.answer, 'EINSTEIN');
+  assert.equal(g.maxGuesses, 9);
+  assert.deepEqual(G.scoreGuess('EINSTEIN', 'EINSTEIN'), Array(8).fill('correct'));
+  // two E's and two I's/N's: duplicate handling
+  assert.deepEqual(G.scoreGuess('EEEEEEEE', 'EINSTEIN'), ['correct','absent','absent','absent','absent','correct','absent','absent']);
+});

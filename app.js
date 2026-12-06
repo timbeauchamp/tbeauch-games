@@ -1,7 +1,13 @@
 (function () {
   'use strict';
   var W = window.BabyWordle;
-  var game = W.createGame(W.decodeNameParam(window.location.search) || window.BABY_NAME);
+  var game;
+  try {
+    game = W.createGame(W.decodeNameParam(window.location.search) || window.BABY_NAME);
+  } catch (err) {
+    document.getElementById('board').textContent = 'Setup problem: ' + err.message;
+    return;
+  }
   var boardEl = document.getElementById('board');
   var kbEl = document.getElementById('keyboard');
   var toastEl = document.getElementById('toast');
@@ -9,6 +15,7 @@
   var toastTimer;
 
   document.documentElement.style.setProperty('--cols', game.length);
+  document.documentElement.style.setProperty('--rows', game.maxGuesses);
   var ROWS = ['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-'];
 
   function toast(msg, ms) {

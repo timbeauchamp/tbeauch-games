@@ -1,4 +1,4 @@
-:root { --correct:#6aaa64; --present:#c9b458; --absent:#787c7e; --border:#d3d6da; --key:#d3d6da; --tile:min(62px, calc((100vw - 40px - (var(--cols) - 1) * 5px) / var(--cols))); }
+:root { --correct:#6aaa64; --present:#c9b458; --absent:#787c7e; --border:#d3d6da; --key:#d3d6da; --tile:min(62px, calc((100vw - 40px - (var(--cols) - 1) * 5px) / var(--cols)), calc((100dvh - 330px - (var(--rows) - 1) * 5px) / var(--rows))); }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { font-family: "Helvetica Neue", Arial, sans-serif; background:#fff; color:#1a1a1b; display:flex; flex-direction:column; align-items:center; }
