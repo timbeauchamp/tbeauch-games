@@ -24,3 +24,6 @@ Deploy by serving the folder as-is (e.g. GitHub Pages).
 
 ## Limits
 Names must be 2-15 letters. A URL name outside that range is ignored (falls back to the default); an out-of-range hardcoded name shows a setup message instead of a board. Guesses are `max(6, letters + 1)`, so 6-16. Tile size shrinks to fit both screen width and height.
+
+## Options in the link
+All values are ROT13'd then URL-encoded (use `make-link.html`): `n` answer, `t` title (max 40 chars), `h` hint line (max 120), `w` win message (max 120). All optional; `?n=` only links keep working. Defaults live in `index.html` (`BABY_NAME`, `GAME_TITLE`, `GAME_HINT`, `GAME_WIN`). Text is shown as plain text, never HTML.

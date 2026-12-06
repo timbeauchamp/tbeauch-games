@@ -2,8 +2,15 @@
   'use strict';
   var W = window.BabyWordle;
   var game;
+  var cfg = W.parseConfig(window.location.search, {
+    name: window.BABY_NAME, title: window.GAME_TITLE || 'Your Wordle',
+    hint: window.GAME_HINT, win: window.GAME_WIN
+  });
+  document.title = cfg.title;
+  document.getElementById('title').textContent = cfg.title;
+  if (cfg.hint) { var hintEl = document.getElementById('hint'); hintEl.textContent = cfg.hint; hintEl.hidden = false; }
   try {
-    game = W.createGame(W.decodeNameParam(window.location.search) || window.BABY_NAME);
+    game = W.createGame(cfg.name);
   } catch (err) {
     document.getElementById('board').textContent = 'Setup problem: ' + err.message;
     return;
@@ -69,7 +76,7 @@
     });
     if (s.status === 'won') {
       resultEl.hidden = false;
-      resultEl.textContent = 'You got it! 🎉 ' + game.answer + ' in ' + s.guesses.length + '/' + game.maxGuesses;
+      resultEl.textContent = (cfg.win || 'You got it! 🎉') + ' ' + game.answer + ' in ' + s.guesses.length + '/' + game.maxGuesses;
     } else if (s.status === 'lost') {
       resultEl.hidden = false;
       resultEl.textContent = 'The baby’s name was ' + game.answer;

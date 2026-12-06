@@ -78,6 +78,41 @@
     } catch (e) { return null; }
   }
 
+  var TEXT_LIMITS = { t: 40, h: 120, w: 120 }; // title, hint, win message
+
+  // Read a free-text option (ROT13 + URL-encoded). Control chars removed, whitespace
+  // collapsed, truncated to max. Returns null if absent or empty after cleaning.
+  function decodeTextParam(search, key, max) {
+    try {
+      var raw = new URLSearchParams(search || '').get(key);
+      if (raw == null) return null;
+      var text = rot13(raw).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!text) return null;
+      return Array.from(text).slice(0, max || 120).join('');
+    } catch (e) { return null; }
+  }
+
+  // Full config from the query string; missing/invalid values come from defaults.
+  // Params: n=name, t=title, h=hint, w=win message (all ROT13 + URL-encoded).
+  function parseConfig(search, defaults) {
+    defaults = defaults || {};
+    return {
+      name: decodeNameParam(search) || defaults.name || '',
+      title: decodeTextParam(search, 't', TEXT_LIMITS.t) || defaults.title || '',
+      hint: decodeTextParam(search, 'h', TEXT_LIMITS.h) || defaults.hint || '',
+      win: decodeTextParam(search, 'w', TEXT_LIMITS.w) || defaults.win || ''
+    };
+  }
+
+  // Build a query string from plain values (inverse of parseConfig). Empty values omitted.
+  function buildQuery(cfg) {
+    var parts = [];
+    [['n', cfg.name], ['t', cfg.title], ['h', cfg.hint], ['w', cfg.win]].forEach(function (kv) {
+      if (kv[1] && String(kv[1]).trim()) parts.push(kv[0] + '=' + encodeNameParam(String(kv[1]).trim()));
+    });
+    return parts.length ? '?' + parts.join('&') : '';
+  }
+
   function createGame(name) {
     var answer = normalizeName(name);
     if (!isValidName(answer)) {
@@ -129,6 +164,6 @@
 
   return {
     MIN_GUESSES: MIN_GUESSES, MIN_NAME_LENGTH: MIN_NAME_LENGTH, MAX_NAME_LENGTH: MAX_NAME_LENGTH, isValidName: isValidName, normalizeName: normalizeName, maxGuessesFor: maxGuessesFor,
-    scoreGuess: scoreGuess, rot13: rot13, encodeNameParam: encodeNameParam, decodeNameParam: decodeNameParam, keyboardStatuses: keyboardStatuses, createGame: createGame
+    scoreGuess: scoreGuess, rot13: rot13, encodeNameParam: encodeNameParam, decodeNameParam: decodeNameParam, decodeTextParam: decodeTextParam, parseConfig: parseConfig, buildQuery: buildQuery, TEXT_LIMITS: TEXT_LIMITS, keyboardStatuses: keyboardStatuses, createGame: createGame
   };
 });

@@ -221,3 +221,45 @@ test('default name Einstein: 8 letters, 9 guesses', () => {
   // two E's and two I's/N's: duplicate handling
   assert.deepEqual(G.scoreGuess('EEEEEEEE', 'EINSTEIN'), ['correct','absent','absent','absent','absent','correct','absent','absent']);
 });
+
+test('decodeTextParam decodes, cleans, truncates', () => {
+  const enc = t => G.encodeNameParam(t);
+  assert.equal(G.decodeTextParam('?t=' + enc('Baby Wordle'), 't', 40), 'Baby Wordle');
+  assert.equal(G.decodeTextParam('?h=' + enc("Hint:  born\tin\n2026 😀"), 'h', 120), 'Hint: born in 2026 😀');
+  assert.equal(G.decodeTextParam('?t=' + enc('x'.repeat(100)), 't', 10), 'x'.repeat(10));
+  assert.equal(G.decodeTextParam('?t=' + enc('😀'.repeat(5)), 't', 3), '😀😀😀'); // by character, not UTF-16 unit
+  assert.equal(G.decodeTextParam('?t=', 't', 40), null);
+  assert.equal(G.decodeTextParam('?t=%20%20', 't', 40), null);
+  assert.equal(G.decodeTextParam('', 't', 40), null);
+  assert.equal(G.decodeTextParam('?other=1', 't', 40), null);
+  assert.doesNotThrow(() => G.decodeTextParam('?t=%E0%A4%A', 't', 40));
+});
+
+test('decodeTextParam keeps HTML as inert text (app uses textContent)', () => {
+  assert.equal(G.decodeTextParam('?t=' + G.encodeNameParam('<b>hi</b>'), 't', 40), '<b>hi</b>');
+});
+
+test('parseConfig: params override, defaults fill gaps', () => {
+  const d = { name: 'Einstein', title: 'Your Wordle', hint: '', win: '' };
+  assert.deepEqual(G.parseConfig('', d), d);
+  const q = '?n=Rzzn&t=' + G.encodeNameParam('Baby Wordle') + '&h=' + G.encodeNameParam('Hint!') + '&w=' + G.encodeNameParam('Yay');
+  assert.deepEqual(G.parseConfig(q, d), { name: 'EMMA', title: 'Baby Wordle', hint: 'Hint!', win: 'Yay' });
+});
+
+test('parseConfig: old ?n= links still work; bad name falls back, other options survive', () => {
+  const d = { name: 'Einstein', title: 'T', hint: '', win: '' };
+  assert.equal(G.parseConfig('?n=Rzzn', d).name, 'EMMA');
+  assert.equal(G.parseConfig('?n=Rzzn', d).title, 'T');
+  const c = G.parseConfig('?n=!&h=' + G.encodeNameParam('Hi'), d);
+  assert.equal(c.name, 'Einstein');
+  assert.equal(c.hint, 'Hi');
+});
+
+test('buildQuery round-trips through parseConfig and omits empties', () => {
+  assert.equal(G.buildQuery({ name: 'Emma' }), '?n=Rzzn');
+  assert.equal(G.buildQuery({}), '');
+  assert.equal(G.buildQuery({ name: '  ', title: '' }), '');
+  const cfg = { name: 'Mary Jane', title: 'Baby Wordle: Mary & Jane', hint: 'Born 12/6?', win: "She's here! 🎉" };
+  const back = G.parseConfig(G.buildQuery(cfg), {});
+  assert.deepEqual(back, { name: 'MARYJANE', title: cfg.title, hint: cfg.hint, win: cfg.win });
+});

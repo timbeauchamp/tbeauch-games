@@ -4,7 +4,10 @@
 <style>body{font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 16px}input{font-size:1rem;padding:8px;width:100%;box-sizing:border-box;margin:6px 0}code{word-break:break-all;display:block;background:#f3f3f3;padding:10px;border-radius:4px}</style></head>
 <body>
 <h2>Your Wordle link maker</h2>
-<label>Baby's name <input id="name" autofocus></label>
+<label>Answer / name (2-15 letters) <input id="name" autofocus></label>
+<label>Title (optional) <input id="title" maxlength="40" placeholder="Baby Wordle"></label>
+<label>Hint (optional) <input id="hint" maxlength="120" placeholder="Hint: our baby, born in 2026"></label>
+<label>Win message (optional) <input id="win" maxlength="120" placeholder="Welcome to the world! 🎉"></label>
 <label>Game page URL <input id="base"></label>
 <p>Link (name is ROT13'd and URL-encoded):</p>
 <code id="out">…</code>
@@ -12,13 +15,15 @@
 <script>
   var base = document.getElementById('base');
   base.value = location.href.replace(/make-link\.html.*$/, 'index.html');
+  function val(id) { return document.getElementById(id).value; }
   function update() {
-    var n = document.getElementById('name').value;
-    document.getElementById('out').textContent =
-      G_ok(n) ? base.value + '?n=' + BabyWordle.encodeNameParam(n) : '(type a name)';
+    var ok = BabyWordle.normalizeName(val('name')).length > 0;
+    document.getElementById('out').textContent = ok
+      ? base.value + BabyWordle.buildQuery({ name: val('name'), title: val('title'), hint: val('hint'), win: val('win') })
+      : '(type a name)';
   }
-  function G_ok(n) { return BabyWordle.normalizeName(n).length > 0; }
-  document.getElementById('name').addEventListener('input', update);
-  base.addEventListener('input', update);
+  ['name', 'title', 'hint', 'win', 'base'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', update);
+  });
 </script>
 </body></html>
