@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac-Man Classic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game header with score and lives display -->
+        <div class="game-header">
+            <div class="score-display">
+                <span class="label">SCORE</span>
+                <span id="score">0</span>
+            </div>
+            <div class="title">PAC-MAN</div>
+            <div class="lives-display">
+                <span class="label">LIVES</span>
+                <span id="lives">3</span>
+            </div>
+        </div>
+
+        <!-- Main game canvas where the game is rendered -->
+        <div class="game-content-wrapper">
+            <canvas id="gameCanvas" width="672" height="744"></canvas>
+
+            <!-- Instructions panel -->
+            <div class="instructions">
+                <h3>HOW TO PLAY</h3>
+                <ul>
+                    <li><strong>Arrow Keys</strong> - Move Pac-Man</li>
+                    <li><strong>Eat all pellets</strong> to win</li>
+                    <li><strong>Power pellets</strong> let you eat ghosts</li>
+                    <li><strong>Avoid ghosts</strong> or lose a life</li>
+                    <li><strong>SPACE</strong> - Start/Restart game</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game over overlay -->
+        <div id="gameOverlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="overlayTitle">GAME OVER</h2>
+                <p id="overlayMessage">Your Score: <span id="finalScore">0</span></p>
+                <button id="restartButton">Press SPACE to Restart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SVG definitions for game characters -->
+    <svg style="display: none;">
+        <defs>
+            <!-- Pac-Man sprite (facing right, open mouth) -->
+            <symbol id="pacman" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="14" fill="#FFFF00"/>
+                <path d="M 16 16 L 26 6 A 14 14 0 0 1 26 26 Z" fill="#000"/>
+            </symbol>
+
+            <!-- Ghost sprite (base template) -->
+            <symbol id="ghost" viewBox="0 0 32 32">
+                <path d="M 4 16 Q 4 4 16 4 Q 28 4 28 16 L 28 28 L 25 25 L 22 28 L 19 25 L 16 28 L 13 25 L 10 28 L 7 25 L 4 28 Z" fill="currentColor"/>
+                <circle cx="11" cy="14" r="3" fill="white"/>
+                <circle cx="21" cy="14" r="3" fill="white"/>
+                <circle cx="11" cy="14" r="1.5" fill="#0000FF"/>
+                <circle cx="21" cy="14" r="1.5" fill="#0000FF"/>
+            </symbol>
+
+            <!-- Scared ghost (blue) -->
+            <symbol id="scaredGhost" viewBox="0 0 32 32">
+                <path d="M 4 16 Q 4 4 16 4 Q 28 4 28 16 L 28 28 L 25 25 L 22 28 L 19 25 L 16 28 L 13 25 L 10 28 L 7 25 L 4 28 Z" fill="#2121FF"/>
+                <circle cx="11" cy="16" r="2" fill="white"/>
+                <circle cx="21" cy="16" r="2" fill="white"/>
+                <path d="M 8 22 Q 12 20 16 22 Q 20 20 24 22" stroke="white" stroke-width="2" fill="none"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Load game JavaScript -->
+    <script src="game.js"></script>
+</body>
+</html>
+
