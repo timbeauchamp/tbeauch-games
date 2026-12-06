@@ -1,4 +1,4 @@
-/* Baby Wordle game logic. Pure functions, no DOM. Works in browser and Node. */
+/* Your Wordle game logic. Pure functions, no DOM. Works in browser and Node. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.BabyWordle = factory();
