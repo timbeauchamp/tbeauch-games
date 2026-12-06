@@ -1,0 +1,25 @@
+:root { --correct:#6aaa64; --present:#c9b458; --absent:#787c7e; --border:#d3d6da; --key:#d3d6da; --tile:min(62px, calc((100vw - 40px - (var(--cols) - 1) * 5px) / var(--cols)), calc((100dvh - 330px - (var(--rows) - 1) * 5px) / var(--rows))); }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; background:#fff; color:#1a1a1b; display:flex; flex-direction:column; align-items:center; }
+header { width:100%; border-bottom:1px solid var(--border); text-align:center; padding:10px 0; }
+h1 { margin:0; font-size:2rem; font-weight:700; letter-spacing:.04em; }
+main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-between; width:100%; max-width:500px; padding:10px 8px 8px; }
+#board { display:grid; gap:5px; margin:auto 0; }
+.row { display:grid; grid-template-columns:repeat(var(--cols), var(--tile)); gap:5px; }
+.tile { width:var(--tile); height:var(--tile); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:calc(var(--tile) * .5); font-weight:700; text-transform:uppercase; user-select:none; }
+.tile.filled { border-color:#878a8c; animation:pop .1s; }
+.tile.correct,.tile.present,.tile.absent { color:#fff; border-color:transparent; }
+.tile.correct{background:var(--correct)} .tile.present{background:var(--present)} .tile.absent{background:var(--absent)}
+.row.shake { animation:shake .4s; }
+@keyframes pop { 50% { transform:scale(1.1); } }
+@keyframes shake { 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+#keyboard { width:100%; margin-top:10px; }
+.krow { display:flex; justify-content:center; gap:6px; margin-bottom:8px; touch-action:manipulation; }
+.key { flex:1; max-width:43px; height:58px; border:0; border-radius:4px; background:var(--key); font-weight:700; font-size:.85rem; cursor:pointer; text-transform:uppercase; color:inherit; padding:0; }
+.key.wide { flex:1.5; max-width:65px; font-size:.7rem; }
+.key.correct{background:var(--correct);color:#fff} .key.present{background:var(--present);color:#fff} .key.absent{background:var(--absent);color:#fff}
+#toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#1a1a1b; color:#fff; padding:12px 16px; border-radius:4px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .2s; z-index:10; }
+#toast.show { opacity:1; }
+#result { text-align:center; font-size:1.1rem; font-weight:700; margin:8px 0; }
+#result button { margin-left:8px; padding:6px 12px; font-weight:700; border:0; border-radius:4px; background:var(--correct); color:#fff; cursor:pointer; }

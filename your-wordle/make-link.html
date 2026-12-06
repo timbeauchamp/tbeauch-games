@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Wordle link maker</title>
+<style>body{font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 16px}input{font-size:1rem;padding:8px;width:100%;box-sizing:border-box;margin:6px 0}code{word-break:break-all;display:block;background:#f3f3f3;padding:10px;border-radius:4px}</style></head>
+<body>
+<h2>Your Wordle link maker</h2>
+<label>Baby's name <input id="name" autofocus></label>
+<label>Game page URL <input id="base"></label>
+<p>Link (name is ROT13'd and URL-encoded):</p>
+<code id="out">…</code>
+<script src="game.js"></script>
+<script>
+  var base = document.getElementById('base');
+  base.value = location.href.replace(/make-link\.html.*$/, 'index.html');
+  function update() {
+    var n = document.getElementById('name').value;
+    document.getElementById('out').textContent =
+      G_ok(n) ? base.value + '?n=' + BabyWordle.encodeNameParam(n) : '(type a name)';
+  }
+  function G_ok(n) { return BabyWordle.normalizeName(n).length > 0; }
+  document.getElementById('name').addEventListener('input', update);
+  base.addEventListener('input', update);
+</script>
+</body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Your Wordle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Your Wordle</h1></header>
+<div id="toast" role="status" aria-live="polite"></div>
+<main>
+  <div id="board" aria-label="Game board"></div>
+  <div id="result" hidden></div>
+  <div id="keyboard" aria-label="Keyboard"></div>
+</main>
+
+<script>
+  // ==========================================================
+  //  FALLBACK BABY NAME (2-15 letters; spaces/hyphens ignored).
+  //  Overridden by ?n=<ROT13 + URL-encoded name>; see make-link.html
+  // ==========================================================
+  window.BABY_NAME = "Einstein";
+</script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
