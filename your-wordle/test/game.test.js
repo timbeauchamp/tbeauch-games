@@ -263,3 +263,14 @@ test('buildQuery round-trips through parseConfig and omits empties', () => {
   const back = G.parseConfig(G.buildQuery(cfg), {});
   assert.deepEqual(back, { name: 'MARYJANE', title: cfg.title, hint: cfg.hint, win: cfg.win });
 });
+
+test('game page has a hidden customize link that reveals nothing', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const m = html.match(/<a id="customize"[^>]*>/);
+  assert.ok(m, 'customize link missing');
+  assert.match(m[0], /href="make-link\.html"/); // plain link, no params, so no name leak
+  assert.match(m[0], /tabindex="-1"/);          // not focusable, so Enter keeps submitting guesses
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'make-link.html')));
+});

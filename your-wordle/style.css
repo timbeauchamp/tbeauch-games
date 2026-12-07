@@ -14,8 +14,11 @@
 html, body { height:100%; margin:0; }
 body { font-family:"Helvetica Neue", Arial, system-ui, sans-serif; background:var(--bg); color:var(--fg);
        display:flex; flex-direction:column; align-items:center; overscroll-behavior:none; }
-header { width:100%; border-bottom:1px solid var(--border); text-align:center; padding:8px 12px; }
+header { position:relative; width:100%; border-bottom:1px solid var(--border); text-align:center; padding:8px 12px; }
 h1 { margin:0; font-size:clamp(1.3rem, 6vw, 2rem); font-weight:800; letter-spacing:.04em; overflow-wrap:anywhere; }
+#customize { position:absolute; top:4px; right:6px; padding:4px; font-size:.8rem; line-height:1; color:var(--fg);
+             opacity:.08; text-decoration:none; transition:opacity .2s; }
+#customize:hover { opacity:.5; }
 #hint { margin:4px 0 0; font-size:.9rem; color:var(--muted); overflow-wrap:anywhere; }
 main { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
        width:100%; max-width:500px; padding:10px 8px calc(8px + env(safe-area-inset-bottom)); }

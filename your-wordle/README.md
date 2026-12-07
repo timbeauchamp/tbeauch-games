@@ -20,7 +20,7 @@ Edit `window.BABY_NAME` near the bottom of `index.html` (default: "Einstein"). I
 Deploy by serving the folder as-is (e.g. GitHub Pages).
 
 ## Name via URL
-`index.html?n=<name>` where the name is ROT13'd then URL-encoded, e.g. `index.html?n=Znel%20Wnar` plays "Mary Jane". Missing or invalid values fall back to `window.BABY_NAME`. Open `make-link.html` to generate a link from a plain name (note: ROT13 only obscures, it isn't real security).
+`index.html?n=<name>` where the name is ROT13'd then URL-encoded, e.g. `index.html?n=Znel%20Wnar` plays "Mary Jane". Missing or invalid values fall back to `window.BABY_NAME`. Open `make-link.html` (or tap the faint ✎ in the top-right corner of the game) to generate a link from a plain name (note: ROT13 only obscures, it isn't real security).
 
 ## Limits
 Names must be 2-15 letters. A URL name outside that range is ignored (falls back to the default); an out-of-range hardcoded name shows a setup message instead of a board. Guesses are `max(6, letters + 1)`, so 6-16. Tile size shrinks to fit both screen width and height.
